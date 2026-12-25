@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSEUM GAME — 2D Museum Management Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="top-hud">
+      <div class="hud-left">
+        <span class="game-title">🏛️ MUSEUM GAME</span>
+        <span id="level-badge" class="badge">Level 1: The Local Wing</span>
+      </div>
+      <div class="hud-center">
+        <div class="stat-pill" title="Time remaining in shift">
+          <span class="stat-label">Time</span>
+          <span id="hud-time" class="stat-value">09:00 AM</span>
+        </div>
+        <div class="speed-controls">
+          <button id="btn-pause" class="speed-btn" title="Pause">⏸</button>
+          <button id="btn-1x" class="speed-btn active" title="Normal Speed">1x</button>
+          <button id="btn-2x" class="speed-btn" title="Fast Speed">2x</button>
+          <button id="btn-restart" class="speed-btn" title="Restart Level">🔄</button>
+          <button id="btn-mute" class="speed-btn" title="Toggle Sound & Music">🔊</button>
+          <button id="btn-menu" class="speed-btn" title="Main Menu">🏠</button>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="stat-pill">
+          <span class="stat-label">Cash</span>
+          <span id="hud-cash" class="stat-value">$1,200</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Visitors</span>
+          <span id="hud-visitors" class="stat-value">0 / 15</span>
+        </div>
+        <div class="stat-pill satisfaction-pill">
+          <span class="stat-label">Satisfaction</span>
+          <span id="hud-satisfaction" class="stat-value">100% ⭐</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-area">
+      <!-- Canvas Viewport -->
+      <div id="canvas-wrapper">
+        <canvas id="game-canvas" width="960" height="600"></canvas>
+        <div id="event-banner" class="hidden"></div>
+      </div>
+
+      <!-- Right Sidebar: Goals & Inspector -->
+      <aside id="side-panel">
+        <section class="panel-card">
+          <h3>Level Objectives</h3>
+          <ul id="objectives-list"></ul>
+        </section>
+
+        <section class="panel-card">
+          <h3>Ticket Price</h3>
+          <div class="ticket-row">
+            <input type="range" id="ticket-slider" min="5" max="35" value="12" />
+            <span id="ticket-price-label">$12</span>
+          </div>
+          <p class="hint">Higher prices earn more per guest, but hurt Value satisfaction.</p>
+        </section>
+
+        <section class="panel-card" id="inspector-card">
+          <h3>Inspector</h3>
+          <div id="inspector-content">
+            <p class="hint">Click any exhibit, amenity, staff, or visitor to inspect.</p>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3>Live Alerts</h3>
+          <ul id="alerts-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom Build Toolbar -->
+    <footer id="bottom-toolbar">
+      <div class="toolbar-tabs">
+        <button class="tab-btn active" data-tab="exhibits">🖼️ Exhibits</button>
+        <button class="tab-btn" data-tab="amenities">🪑 Amenities</button>
+        <button class="tab-btn" data-tab="staff">👷 Staff</button>
+        <button class="tab-btn" data-tab="tools">🔧 Tools</button>
+        <span id="selected-indicator" class="selected-indicator">Selected: 🔍 Inspect / Select</span>
+      </div>
+      <div id="toolbar-items" class="toolbar-items"></div>
+    </footer>
+  </div>
+
+  <!-- Main Menu Screen -->
+  <div id="main-menu" class="main-menu-overlay">
+    <div class="main-menu-card">
+      <div class="menu-crest">🏛️</div>
+      <h1 class="menu-title">MUSEUM GAME</h1>
+      <p class="menu-tagline">Curate Exhibits · Delight Visitors · Master the Art of Management</p>
+      <div class="menu-buttons">
+        <button id="menu-play-btn" class="menu-btn menu-btn-primary">▶ Play</button>
+        <button id="menu-levels-btn" class="menu-btn">🗺️ Level Selection</button>
+        <button id="menu-instructions-btn" class="menu-btn">📖 Instructions</button>
+        <button id="menu-exit-btn" class="menu-btn menu-btn-exit">🚪 Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start / End-of-Level Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2 id="modal-title">MUSEUM GAME</h2>
+      <p id="modal-subtitle">Manage your museum, delight visitors, and balance the budget!</p>
+      <div id="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
